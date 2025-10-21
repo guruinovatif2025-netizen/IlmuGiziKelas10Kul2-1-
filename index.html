@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Edukasi: Konsep Dasar Gizi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .screen {
+            display: none;
+        }
+        .active-screen {
+            display: block;
+        }
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .correct {
+            background-color: #22c55e !important; /* green-500 */
+            color: white !important;
+            border-color: #16a34a !important; /* green-600 */
+        }
+        .incorrect {
+            background-color: #ef4444 !important; /* red-500 */
+            color: white !important;
+            border-color: #dc2626 !important; /* red-600 */
+        }
+        .disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .match-item.selected {
+            background-color: #3b82f6; /* blue-500 */
+            color: white;
+        }
+        .line-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-lg p-6 md:p-8 mx-auto">
+
+        <!-- Layar Awal -->
+        <div id="start-screen" class="screen active-screen text-center">
+            <h1 class="text-3xl font-bold text-blue-600 mb-2">Game Edukasi Gizi</h1>
+            <p class="text-gray-500 mb-6">Masukkan data diri untuk memulai</p>
+            <div class="space-y-4">
+                <input id="nama-siswa" type="text" placeholder="Nama Lengkap Siswa" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input id="kelas-siswa" type="text" placeholder="Kelas" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button onclick="startGame()" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors">SUBMIT</button>
+            </div>
+        </div>
+
+        <!-- Layar Materi Ajar -->
+        <div id="materi-screen" class="screen">
+            <h1 class="text-2xl font-bold text-center text-blue-600 mb-4">Materi Ajar: Konsep Dasar Gizi</h1>
+            <div class="h-96 overflow-y-auto p-4 border rounded-lg bg-gray-50 space-y-4 text-sm">
+                <p><strong>Ilmu Gizi</strong> adalah ilmu yang mempelajari segala sesuatu tentang makanan dalam hubungannya dengan kesehatan optimal. Kata "gizi" berasal dari bahasa Arab "ghidza" yang berarti makanan.</p>
+                <p><strong>Tujuan utama ilmu gizi</strong> adalah menjaga dan meningkatkan kesehatan tubuh melalui konsumsi makanan.</p>
+                
+                <h2 class="font-bold text-lg mt-4">Pengelompokan Zat Gizi</h2>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Menurut Kebutuhan:</strong>
+                        <ul class="list-disc list-inside ml-4">
+                            <li><strong>Zat Gizi Makro:</strong> Karbohidrat, lemak, dan protein. Dibutuhkan dalam jumlah besar.</li>
+                            <li><strong>Zat Gizi Mikro:</strong> Vitamin dan mineral. Dibutuhkan dalam jumlah kecil.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Menurut Fungsi:</strong>
+                        <ul class="list-disc list-inside ml-4">
+                            <li><strong>Sumber Tenaga:</strong> Karbohidrat, lemak, dan protein.</li>
+                            <li><strong>Zat Pembangun:</strong> Protein, mineral, dan air.</li>
+                            <li><strong>Zat Pengatur:</strong> Vitamin dan mineral.</li>
+                        </ul>
+                    </li>
+                     <li><strong>Vitamin:</strong>
+                        <ul class="list-disc list-inside ml-4">
+                            <li><strong>Larut Air:</strong> Vitamin B dan C.</li>
+                            <li><strong>Larut Lemak:</strong> Vitamin A, D, E, K.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h2 class="font-bold text-lg mt-4">Status Gizi</h2>
+                <p>Status gizi adalah keadaan tubuh yang diakibatkan oleh konsumsi dan pemanfaatan zat gizi. Status gizi dikatakan <strong>baik</strong> bila tubuh memperoleh zat gizi yang cukup dan menggunakannya secara efisien.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Gizi Kurang:</strong> Dapat menyebabkan gangguan pertumbuhan dan penurunan kekebalan tubuh.</li>
+                    <li><strong>Gizi Lebih:</strong> Dapat mengakibatkan obesitas, hipertensi, dan diabetes.</li>
+                </ul>
+
+                 <h2 class="font-bold text-lg mt-4">Penyebab Gangguan Gizi</h2>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Faktor Primer:</strong> Berhubungan langsung dengan konsumsi makanan, seperti kurangnya penyediaan pangan atau kebiasaan makan yang salah.</li>
+                    <li><strong>Faktor Sekunder:</strong> Terjadi karena gangguan dalam tubuh, seperti gangguan pencernaan, absorpsi, atau metabolisme zat gizi.</li>
+                </ul>
+            </div>
+            <button onclick="showScreen('game1-screen'); loadMCQ()" class="mt-6 w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors">Mulai Game</button>
+        </div>
+
+        <!-- Games Bagian 1: Pilihan Ganda -->
+        <div id="game1-screen" class="screen">
+            <h2 class="text-xl font-bold text-center mb-4">Soal Pilihan Ganda</h2>
+            <div id="mcq-container"></div>
+        </div>
+
+        <!-- Games Bagian 2: Essay -->
+        <div id="game2-screen" class="screen">
+            <h2 class="text-xl font-bold text-center mb-4">Soal Essay</h2>
+            <div id="essay-container"></div>
+        </div>
+
+        <!-- Games Bagian 3: Benar atau Salah -->
+        <div id="game3-screen" class="screen">
+            <h2 class="text-xl font-bold text-center mb-4">Soal Benar atau Salah</h2>
+            <div id="tf-container"></div>
+        </div>
+        
+        <!-- Games Bagian 4: Puzzle Mencocokkan -->
+        <div id="game4-screen" class="screen">
+            <h2 class="text-xl font-bold text-center mb-1">Puzzle "Cari Pasangan"</h2>
+            <p class="text-center text-gray-500 mb-4">Klik istilah di kiri, lalu klik artinya di kanan.</p>
+            <div id="puzzle-container" class="relative">
+                <div class="grid grid-cols-2 gap-4">
+                    <div id="puzzle-terms" class="space-y-3"></div>
+                    <div id="puzzle-definitions" class="space-y-3"></div>
+                </div>
+                <svg id="line-canvas" class="line-container"></svg>
+            </div>
+            <button id="check-puzzle-btn" onclick="checkPuzzle()" class="mt-6 w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 transition-colors">Cek Jawaban</button>
+        </div>
+
+        <!-- Layar Resume -->
+        <div id="resume-screen" class="screen">
+             <h1 id="congrats-message" class="text-2xl font-bold text-center text-green-600 mb-4"></h1>
+            <h2 class="text-xl font-bold text-center mb-4">Resume Materi</h2>
+            <p class="text-center text-gray-500 mb-4">Tuliskan kesimpulan dari materi dan game yang telah kamu mainkan (minimal 20 kata).</p>
+            <textarea id="resume-text" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Tulis resumemu di sini..."></textarea>
+            <p id="word-count" class="text-sm text-right text-gray-500 mt-1">0 Kata</p>
+            <p id="resume-error" class="text-sm text-red-500 mt-1 hidden">Resume harus minimal 20 kata.</p>
+            <button onclick="finishGame()" class="mt-4 w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors">Selesai</button>
+        </div>
+
+        <!-- Layar Akhir -->
+        <div id="end-screen" class="screen text-center">
+            <h1 class="text-3xl font-bold text-green-600 mb-2">Misi Selesai!</h1>
+            <p class="text-gray-600 mb-4" id="end-message"></p>
+            <div class="bg-blue-100 text-blue-800 p-6 rounded-lg">
+                <p class="text-lg">Skor Akhir Kamu:</p>
+                <p class="text-5xl font-bold" id="final-score">0</p>
+            </div>
+            <button onclick="restartGame()" class="mt-6 w-full bg-gray-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors">Ulangi Game</button>
+        </div>
+    </div>
+
+    <script>
+        // Data Game
+        const mcqQuestions = [
+            { question: 'Ilmu gizi berasal dari kata Arab “ghidza” yang berarti …', options: ['Nutrisi', 'Makanan', 'Energi', 'Tubuh'], answer: 1 },
+            { question: 'Tujuan utama ilmu gizi adalah …', options: ['Mengatur metabolisme tubuh', 'Menjaga dan meningkatkan kesehatan melalui konsumsi makanan', 'Mengukur kadar kalori', 'Menentukan jenis makanan'], answer: 1 },
+            { question: 'Berikut yang termasuk zat gizi makro adalah …', options: ['Vitamin dan mineral', 'Air dan vitamin', 'Karbohidrat, lemak, dan protein', 'Protein dan kalsium'], answer: 2 },
+            { question: 'Vitamin yang larut dalam air adalah …', options: ['A, D, E, K', 'B dan C', 'B dan D', 'C dan E'], answer: 1 },
+            { question: 'Zat gizi pengatur dalam tubuh adalah …', options: ['Protein', 'Lemak', 'Vitamin', 'Karbohidrat'], answer: 2 },
+            { question: 'Status gizi dikatakan baik bila …', options: ['Tubuh kelebihan zat gizi', 'Tubuh memperoleh zat gizi cukup dan menggunakannya efisien', 'Tubuh kekurangan zat gizi', 'Tubuh kehilangan cairan'], answer: 1 },
+            { question: 'Contoh faktor primer penyebab gangguan gizi adalah …', options: ['Penyakit hati', 'Kekurangan penyediaan pangan', 'Parasit', 'Gangguan pencernaan'], answer: 1 },
+            { question: 'Faktor sekunder gangguan gizi disebabkan oleh …', options: ['Kekurangan pangan', 'Gangguan pencernaan dan absorpsi', 'Ketidaktahuan', 'Kebiasaan makan salah'], answer: 1 },
+            { question: 'Kekurangan gizi dapat menyebabkan …', options: ['Peningkatan kekebalan tubuh', 'Gangguan pertumbuhan', 'Penurunan risiko penyakit', 'Peningkatan energi'], answer: 1 },
+            { question: 'Kelebihan gizi dapat mengakibatkan …', options: ['Tubuh kurus', 'Risiko hipertensi dan diabetes', 'Penurunan lemak tubuh', 'Gangguan pencernaan'], answer: 1 }
+        ];
+
+        const essayQuestions = [
+            'Jelaskan pengertian ilmu gizi menurut Anda!',
+            'Sebutkan tiga fungsi utama zat gizi dalam tubuh manusia!',
+            'Apa perbedaan antara vitamin larut air dan vitamin larut lemak?',
+            'Mengapa keseimbangan antara pejamu, sumber penyakit, dan lingkungan penting dalam kesehatan gizi?',
+            'Jelaskan dampak kelebihan dan kekurangan zat gizi terhadap fungsi tubuh!'
+        ];
+
+        const tfQuestions = [
+            { question: 'Ilmu gizi tidak berhubungan dengan kesehatan tubuh.', answer: false },
+            { question: 'Pangan adalah semua bahan yang dapat dijadikan makanan.', answer: true },
+            { question: 'Protein hanya berfungsi sebagai sumber tenaga.', answer: false },
+            { question: 'Vitamin B dan C termasuk vitamin larut air.', answer: true },
+            { question: 'Mineral makro contohnya adalah besi dan seng.', answer: false },
+            { question: 'Gizi lebih dapat menyebabkan obesitas.', answer: true },
+            { question: 'Gangguan gizi sekunder disebabkan oleh penyakit metabolik.', answer: true },
+            { question: 'Status gizi yang baik mendukung perkembangan otak dan kemampuan kerja.', answer: true },
+            { question: 'Kekurangan gizi hanya berdampak pada berat badan.', answer: false },
+            { question: 'Ilmu gizi awalnya merupakan bagian dari Ilmu Kesehatan Masyarakat.', answer: true }
+        ];
+        
+        const puzzleData = {
+            terms: [
+                { id: 1, text: "1. Gizi" },
+                { id: 2, text: "2. Zat gizi" },
+                { id: 3, text: "3. Vitamin" },
+                { id: 4, text: "4. Karbohidrat" },
+                { id: 5, text: "5. Status gizi" }
+            ],
+            definitions: [
+                { id: 'a', text: "a. Ilmu yang mempelajari makanan dan hubungannya dengan kesehatan" },
+                { id: 'b', text: "b. Ikatan kimia yang dibutuhkan tubuh untuk energi dan pertumbuhan" },
+                { id: 'c', text: "c. Zat pengatur proses tubuh" },
+                { id: 'd', text: "d. Sumber tenaga utama tubuh" },
+                { id: 'e', text: "e. Keadaan tubuh akibat konsumsi dan pemanfaatan zat gizi" }
+            ],
+            answers: { 1: 'a', 2: 'b', 3: 'c', 4: 'd', 5: 'e' }
+        };
+
+        // State
+        let currentScreen = 'start-screen';
+        let studentName = '';
+        let studentClass = '';
+        let score = 0;
+        let currentMCQ = 0;
+        let currentEssay = 0;
+        let currentTF = 0;
+        
+        let selectedTerm = null;
+        let userPuzzlePairs = {};
+
+        // Functions
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active-screen');
+            });
+            document.getElementById(screenId).classList.add('active-screen');
+            currentScreen = screenId;
+        }
+
+        function startGame() {
+            studentName = document.getElementById('nama-siswa').value;
+            studentClass = document.getElementById('kelas-siswa').value;
+            if (studentName.trim() === '' || studentClass.trim() === '') {
+                alert('Nama dan Kelas harus diisi!');
+                return;
+            }
+            showScreen('materi-screen');
+        }
+
+        function loadMCQ() {
+            if (currentMCQ >= mcqQuestions.length) {
+                showScreen('game2-screen');
+                loadEssay();
+                return;
+            }
+            const q = mcqQuestions[currentMCQ];
+            const container = document.getElementById('mcq-container');
+            container.innerHTML = `
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-semibold mb-1">Soal ${currentMCQ + 1} dari ${mcqQuestions.length}</p>
+                    <p class="text-gray-700 mb-4">${q.question}</p>
+                    <div id="mcq-options" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${q.options.map((opt, i) => `<button onclick="checkMCQ(${i}, ${q.answer})" class="option-btn text-left p-3 border-2 border-gray-300 rounded-lg hover:bg-gray-200 hover:border-blue-500">${String.fromCharCode(97 + i)}. ${opt}</button>`).join('')}
+                    </div>
+                    <button id="next-mcq-btn" onclick="nextMCQ()" class="hidden mt-4 w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700">NEXT</button>
+                </div>
+            `;
+        }
+
+        function checkMCQ(selectedIndex, correctIndex) {
+            const options = document.getElementById('mcq-options').children;
+            document.getElementById('mcq-options').classList.add('disabled');
+            if (selectedIndex === correctIndex) {
+                options[selectedIndex].classList.add('correct');
+                score++;
+            } else {
+                options[selectedIndex].classList.add('incorrect');
+                options[correctIndex].classList.add('correct');
+            }
+            document.getElementById('next-mcq-btn').style.display = 'block';
+        }
+
+        function nextMCQ() {
+            currentMCQ++;
+            loadMCQ();
+        }
+        
+        function loadEssay() {
+             if (currentEssay >= essayQuestions.length) {
+                showScreen('game3-screen');
+                loadTF();
+                return;
+            }
+            const q = essayQuestions[currentEssay];
+            const container = document.getElementById('essay-container');
+            container.innerHTML = `
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-semibold mb-1">Soal ${currentEssay + 1} dari ${essayQuestions.length}</p>
+                    <p class="text-gray-700 mb-4">${q}</p>
+                    <textarea id="essay-answer-${currentEssay}" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="4" placeholder="Ketik jawabanmu di sini (minimal satu paragraf)..."></textarea>
+                    <button onclick="nextEssay()" class="mt-4 w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700">NEXT</button>
+                </div>
+            `;
+        }
+
+        function nextEssay() {
+            // Jawaban essay tidak dinilai otomatis, hanya disimpan jika perlu
+            const answer = document.getElementById(`essay-answer-${currentEssay}`).value;
+            console.log(`Jawaban Essay ${currentEssay + 1}: ${answer}`);
+            currentEssay++;
+            loadEssay();
+        }
+
+        function loadTF() {
+            if (currentTF >= tfQuestions.length) {
+                showScreen('game4-screen');
+                loadPuzzle();
+                return;
+            }
+            const q = tfQuestions[currentTF];
+            const container = document.getElementById('tf-container');
+            container.innerHTML = `
+                 <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-semibold mb-1">Soal ${currentTF + 1} dari ${tfQuestions.length}</p>
+                    <p class="text-gray-700 mb-4">${q.question}</p>
+                    <div id="tf-options" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkTF(true, ${q.answer})" class="option-btn p-3 border-2 border-gray-300 rounded-lg hover:bg-green-100 hover:border-green-500">BENAR</button>
+                        <button onclick="checkTF(false, ${q.answer})" class="option-btn p-3 border-2 border-gray-300 rounded-lg hover:bg-red-100 hover:border-red-500">SALAH</button>
+                    </div>
+                    <button id="next-tf-btn" onclick="nextTF()" class="hidden mt-4 w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700">NEXT</button>
+                </div>
+            `;
+        }
+        
+        function checkTF(userAnswer, correctAnswer) {
+            const options = document.getElementById('tf-options').children;
+            document.getElementById('tf-options').classList.add('disabled');
+            if (userAnswer === correctAnswer) {
+                score++;
+                if (userAnswer === true) options[0].classList.add('correct');
+                else options[1].classList.add('correct');
+            } else {
+                if (userAnswer === true) options[0].classList.add('incorrect');
+                else options[1].classList.add('incorrect');
+                
+                if (correctAnswer === true) options[0].classList.add('correct');
+                else options[1].classList.add('correct');
+            }
+            document.getElementById('next-tf-btn').style.display = 'block';
+        }
+
+        function nextTF() {
+            currentTF++;
+            loadTF();
+        }
+
+        function loadPuzzle() {
+            const termsContainer = document.getElementById('puzzle-terms');
+            const defsContainer = document.getElementById('puzzle-definitions');
+            
+            // Shuffle definitions for variety
+            const shuffledDefinitions = [...puzzleData.definitions].sort(() => Math.random() - 0.5);
+
+            termsContainer.innerHTML = puzzleData.terms.map(term => 
+                `<div id="term-${term.id}" data-id="${term.id}" class="match-item p-3 border-2 rounded-lg cursor-pointer">${term.text}</div>`
+            ).join('');
+
+            defsContainer.innerHTML = shuffledDefinitions.map(def => 
+                `<div id="def-${def.id}" data-id="${def.id}" class="match-item p-3 border-2 rounded-lg cursor-pointer">${def.text}</div>`
+            ).join('');
+
+            document.querySelectorAll('#puzzle-terms .match-item').forEach(item => item.addEventListener('click', selectTerm));
+            document.querySelectorAll('#puzzle-definitions .match-item').forEach(item => item.addEventListener('click', selectDefinition));
+        }
+
+        function selectTerm(event) {
+            if (userPuzzlePairs[event.target.dataset.id]) return; // Already paired
+            
+            document.querySelectorAll('#puzzle-terms .match-item').forEach(item => item.classList.remove('selected'));
+            event.target.classList.add('selected');
+            selectedTerm = event.target;
+        }
+
+        function selectDefinition(event) {
+            const selectedDef = event.target;
+            if (!selectedTerm || Object.values(userPuzzlePairs).includes(selectedDef.dataset.id)) return; // No term selected or def already paired
+
+            const termId = selectedTerm.dataset.id;
+            const defId = selectedDef.dataset.id;
+            userPuzzlePairs[termId] = defId;
+
+            drawPuzzleLine(selectedTerm, selectedDef);
+            
+            selectedTerm.classList.remove('selected');
+            selectedTerm.classList.add('disabled', 'bg-gray-200');
+            selectedDef.classList.add('disabled', 'bg-gray-200');
+            selectedTerm = null;
+        }
+
+        function drawPuzzleLine(el1, el2) {
+            const canvas = document.getElementById('line-canvas');
+            const container = document.getElementById('puzzle-container');
+            const rect1 = el1.getBoundingClientRect();
+            const rect2 = el2.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+
+            const x1 = rect1.left + rect1.width - containerRect.left;
+            const y1 = rect1.top + rect1.height / 2 - containerRect.top;
+            const x2 = rect2.left - containerRect.left;
+            const y2 = rect2.top + rect2.height / 2 - containerRect.top;
+            
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', x1);
+            line.setAttribute('y1', y1);
+            line.setAttribute('x2', x2);
+            line.setAttribute('y2', y2);
+            line.setAttribute('stroke', '#60a5fa'); // blue-400
+            line.setAttribute('stroke-width', '3');
+            canvas.appendChild(line);
+        }
+
+        function checkPuzzle() {
+            let puzzleScore = 0;
+            for (const termId in userPuzzlePairs) {
+                if (userPuzzlePairs[termId] === puzzleData.answers[termId]) {
+                    puzzleScore++;
+                    // Visual feedback for correct line
+                    const termEl = document.getElementById(`term-${termId}`);
+                    const defEl = document.getElementById(`def-${userPuzzlePairs[termId]}`);
+                    termEl.classList.add('!bg-green-200');
+                    defEl.classList.add('!bg-green-200');
+                } else {
+                    // Visual feedback for incorrect line
+                     const termEl = document.getElementById(`term-${termId}`);
+                    const defEl = document.getElementById(`def-${userPuzzlePairs[termId]}`);
+                    termEl.classList.add('!bg-red-200');
+                    defEl.classList.add('!bg-red-200');
+                }
+            }
+            score += puzzleScore;
+            
+            document.getElementById('check-puzzle-btn').classList.add('hidden');
+            const nextBtn = document.createElement('button');
+            nextBtn.innerText = 'NEXT';
+            nextBtn.className = 'mt-6 w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700';
+            nextBtn.onclick = () => {
+                document.getElementById('congrats-message').innerText = "SELAMAT KAMU TELAH MENYELESAIKAN MISI HARI INI!";
+                showScreen('resume-screen');
+            };
+            document.getElementById('game4-screen').appendChild(nextBtn);
+        }
+
+        const resumeText = document.getElementById('resume-text');
+        const wordCountDisplay = document.getElementById('word-count');
+        resumeText.addEventListener('input', () => {
+            const text = resumeText.value.trim();
+            const words = text === '' ? 0 : text.split(/\s+/).length;
+            wordCountDisplay.textContent = `${words} Kata`;
+        });
+
+        function finishGame() {
+            const text = resumeText.value.trim();
+            const words = text === '' ? 0 : text.split(/\s+/).length;
+            const errorEl = document.getElementById('resume-error');
+
+            if (words < 20) {
+                errorEl.style.display = 'block';
+                return;
+            }
+            errorEl.style.display = 'none';
+            
+            document.getElementById('end-message').innerText = `Terima kasih, ${studentName} dari kelas ${studentClass}!`;
+            document.getElementById('final-score').innerText = score;
+            showScreen('end-screen');
+        }
+
+        function restartGame() {
+            score = 0;
+            currentMCQ = 0;
+            currentEssay = 0;
+            currentTF = 0;
+            selectedTerm = null;
+            userPuzzlePairs = {};
+            document.getElementById('line-canvas').innerHTML = '';
+            document.getElementById('nama-siswa').value = '';
+            document.getElementById('kelas-siswa').value = '';
+            document.getElementById('resume-text').value = '';
+            showScreen('start-screen');
+        }
+
+    </script>
+
+</body>
+</html>
